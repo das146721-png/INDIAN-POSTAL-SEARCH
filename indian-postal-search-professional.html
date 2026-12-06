@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b2f55">
+<meta name="description" content="Search Indian PIN codes and post offices. Find postal office name, PIN code, district, state, division, region, circle, office type and delivery status.">
+<meta name="robots" content="index,follow">
+<title>Indian Postal Search | PIN Code & Post Office Directory</title>
+<style>
+:root{--navy:#0b2f55;--blue:#155b96;--orange:#f29a38;--ink:#172b43;--muted:#64748b;--line:#e2e8f0;--bg:#f4f7fb;--white:#fff;--green:#16845b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Arial,sans-serif;line-height:1.55}
+a{color:inherit}
+.topbar{background:#082541;color:#dbeafe;font-size:12px;padding:8px 5%;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:linear-gradient(120deg,#0b2f55,#155b96);color:#fff;padding:26px 5% 58px}
+.nav{max-width:1120px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}
+.logo{width:43px;height:43px;border-radius:13px;background:#fff;color:var(--navy);display:grid;place-items:center;font-size:23px}
+nav{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+nav a{text-decoration:none;color:#eaf3ff}
+.hero{max-width:850px;margin:46px auto 0;text-align:center}
+.eyebrow{display:inline-block;border:1px solid #ffffff55;border-radius:30px;padding:5px 13px;font-size:12px;color:#eaf3ff}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:17px 0 12px}
+.hero p{margin:0;color:#dbeafe;font-size:16px}
+.container{width:min(1120px,92%);margin:-34px auto 45px;position:relative}
+.search-panel,.panel{background:var(--white);border:1px solid var(--line);border-radius:18px;box-shadow:0 12px 35px #0b2f5510}
+.search-panel{padding:24px}
+.panel{padding:24px;margin-top:22px}
+.search-panel h2,.panel h2{margin:0 0 6px;font-size:21px;color:var(--navy)}
+.sub{margin:0 0 19px;color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;margin:16px 0}
+.tabs button{border:1px solid var(--line);background:#f8fafc;color:#38516d;border-radius:9px;padding:11px 16px;font-weight:700;cursor:pointer}
+.tabs button.active{background:var(--navy);border-color:var(--navy);color:white}
+.searchrow{display:flex;gap:10px}
+input{min-width:0;flex:1;border:1px solid #cbd5e1;border-radius:10px;padding:15px;font-size:16px;outline:none}
+input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #155b9618}
+.primary{border:0;border-radius:10px;padding:0 25px;background:var(--orange);color:#fff;font-size:14px;font-weight:800;cursor:pointer}
+.primary:disabled{opacity:.6;cursor:wait}
+.hint{font-size:12px;color:var(--muted);margin:12px 0 0}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.quick span{font-size:11px;color:#49617b;background:#eff5fb;padding:6px 10px;border-radius:30px}
+#status{text-align:center;margin:22px 0;color:#38516d;font-weight:600}
+.results-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.result{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px;margin:12px 0;box-shadow:0 5px 18px #0b2f5508}
+.result-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.result h3{margin:0;color:var(--navy);font-size:18px}
+.pin-badge{background:#fff3e5;color:#9a520b;border-radius:7px;padding:5px 9px;font-weight:800;white-space:nowrap;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.field{background:#f7f9fc;border-radius:9px;padding:10px 12px;min-width:0}
+.field small{display:block;color:var(--muted);font-size:11px;margin-bottom:3px}
+.field strong{font-size:13px;overflow-wrap:anywhere}
+.status-pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#e8f7ef;color:#14734e;font-size:11px;font-weight:800}
+.status-pill.no{background:#fff1f0;color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}
+.actions button,.actions a{border:1px solid #dbe5ef;background:#f5f8fc;color:#174a78;border-radius:8px;padding:9px 12px;text-decoration:none;font-size:12px;font-weight:700;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.stat{background:#f6f9fd;border:1px solid var(--line);border-radius:12px;padding:15px}
+.stat strong{display:block;font-size:19px;color:var(--navy)}
+.stat span{font-size:12px;color:var(--muted)}
+.states{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:15px}
+.state{padding:11px 9px;border:1px solid var(--line);background:#f8fafc;border-radius:9px;font-size:12px;text-align:center}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.info{background:#f1f6fc;border-left:3px solid var(--blue);border-radius:8px;padding:13px;font-size:13px;color:#40566f}
+.faq details{border-top:1px solid var(--line);padding:13px 0}
+.faq summary{font-weight:700;color:var(--navy);cursor:pointer}
+.faq p{font-size:13px;color:var(--muted);margin:9px 0 0}
+footer{background:#082541;color:#d7e5f5;padding:30px 5%;font-size:12px}
+.footer-inner{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#fff}
+@media(max-width:700px){nav{gap:11px}.nav{align-items:flex-start}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.states{grid-template-columns:repeat(2,1fr)}.two-col{grid-template-columns:1fr}}
+@media(max-width:480px){.topbar{justify-content:center}.nav{flex-direction:column}.hero{margin-top:34px}.search-panel,.panel{padding:17px}.searchrow{flex-direction:column}.primary{padding:14px}.tabs button{flex:1;padding:10px 5px;font-size:12px}.grid{grid-template-columns:1fr 1fr}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:16px}}
+</style>
+</head>
+<body>
+<div class="topbar"><span>INDIA POSTAL INFORMATION DIRECTORY</span><span>Independent public information search</span></div>
+<header>
+ <div class="nav">
+  <div class="brand"><div class="logo">🇮🇳</div><span>Indian Postal Search</span></div>
+  <nav><a href="#search">Search</a><a href="#states">States &amp; UTs</a><a href="#about">About</a><a href="#faq">FAQs</a></nav>
+ </div>
+ <div class="hero">
+  <span class="eyebrow">INDIA-WIDE POSTAL LOOKUP</span>
+  <h1>Find the right PIN Code<br>and Post Office</h1>
+  <p>Search postal records by six-digit PIN code or Post Office name.</p>
+ </div>
+</header>
+<main class="container">
+<section class="search-panel" id="search">
+ <h2>Search postal information</h2>
+ <p class="sub">Enter a PIN Code or the name of a Post Office to view available details.</p>
+ <div class="tabs">
+  <button id="pinTab" class="active" type="button">PIN Code Search</button>
+  <button id="officeTab" type="button">Post Office Search</button>
+ </div>
+ <div class="searchrow">
+  <input id="query" type="text" maxlength="6" inputmode="numeric" placeholder="Enter 6-digit PIN Code" aria-label="PIN Code or Post Office name">
+  <button class="primary" id="searchBtn" type="button">SEARCH NOW →</button>
+ </div>
+ <p class="hint" id="hint">Example: 110001. PIN Codes contain six digits.</p>
+ <div class="quick"><span>✓ Free to use</span><span>✓ PIN Code lookup</span><span>✓ Post Office lookup</span><span>✓ Mobile friendly</span></div>
+</section>
+<div id="status" role="status" aria-live="polite"></div>
+<section id="results" aria-live="polite"></section>
+<section class="panel" id="states">
+ <h2>Explore Indian States &amp; Union Territories</h2>
+ <p class="sub">Browse the state and Union Territory names. Search postal records using the search box above.</p>
+ <h3>28 States</h3><div class="states" id="stateList"></div>
+ <h3 style="margin-top:22px">8 Union Territories</h3><div class="states" id="utList"></div>
+ <div class="stats">
+  <div class="stat"><strong>28</strong><span>States</span></div>
+  <div class="stat"><strong>8</strong><span>Union Territories</span></div>
+  <div class="stat"><strong>6 digits</strong><span>Indian PIN Code format</span></div>
+ </div>
+</section>
+<section class="panel" id="about">
+ <h2>About Indian Postal Search</h2>
+ <p>Indian Postal Search is an independent information website designed to help visitors look up Indian PIN Codes and Post Office records. Search results may include Post Office name, PIN Code, district, state, division, region, circle, office type and delivery status when supplied by the data provider.</p>
+ <div class="info"><strong>Data and accuracy:</strong> Results are retrieved from a third-party public postal API. Information may change or be incomplete. This website is not the official India Post website and is not affiliated with the Department of Posts.</div>
+</section>
+<section class="panel faq" id="faq">
+ <h2>Frequently Asked Questions</h2>
+ <details><summary>How do I search by PIN Code?</summary><p>Select PIN Code Search, enter all six digits and press Search Now.</p></details>
+ <details><summary>How do I search by Post Office name?</summary><p>Select Post Office Search, enter at least three characters of the office name and press Search Now.</p></details>
+ <details><summary>What details can I find?</summary><p>Depending on the data returned, results can show PIN Code, Post Office name, district, state, division, region, circle, office type and delivery status.</p></details>
+ <details><summary>Does this website show exact latitude and longitude?</summary><p>Not currently. The postal data source used here does not provide verified coordinates. Use the map search link in a result to locate the place on Google Maps.</p></details>
+ <details><summary>Is this the official India Post website?</summary><p>No. Indian Postal Search is an independent lookup website. For official confirmation, contact India Post or the relevant Post Office.</p></details>
+</section>
+<section class="panel">
+ <h2>Important notice</h2>
+ <p class="sub" style="margin:0">This website is provided for general information. Do not rely on third-party search results as confirmation of current delivery service, postal operations, or official address records. Verify important details with India Post.</p>
+</section>
+</main>
+<footer>
+ <div class="footer-inner">
+  <div><strong>Indian Postal Search</strong><br>Independent Indian postal information directory.</div>
+  <div>© <span id="year"></span> Indian Postal Search. All rights reserved.<br>Not affiliated with India Post / Department of Posts.</div>
+ </div>
+</footer>
+<script>
+const input=document.getElementById('query'),statusBox=document.getElementById('status'),resultsBox=document.getElementById('results'),searchButton=document.getElementById('searchBtn'),pinTab=document.getElementById('pinTab'),officeTab=document.getElementById('officeTab'),hint=document.getElementById('hint');
+let mode='pin';
+document.getElementById('year').textContent=new Date().getFullYear();
+function setMode(next){
+ mode=next;pinTab.classList.toggle('active',mode==='pin');officeTab.classList.toggle('active',mode==='office');
+ input.value='';input.maxLength=mode==='pin'?6:100;input.inputMode=mode==='pin'?'numeric':'text';
+ input.placeholder=mode==='pin'?'Enter 6-digit PIN Code':'Enter Post Office Name';
+ hint.textContent=mode==='pin'?'Example: 110001. PIN Codes contain six digits.':'Enter at least three letters of a Post Office name.';
+ statusBox.textContent='';resultsBox.replaceChildren();input.focus();
+}
+pinTab.addEventListener('click',()=>setMode('pin'));officeTab.addEventListener('click',()=>setMode('office'));
+searchButton.addEventListener('click',searchPostal);input.addEventListener('keydown',e=>{if(e.key==='Enter')searchPostal();});
+function field(parent,label,value){
+ const box=document.createElement('div');box.className='field';
+ const small=document.createElement('small');small.textContent=label;
+ const strong=document.createElement('strong');strong.textContent=value||'Not available';
+ box.append(small,strong);parent.appendChild(box);
+}
+async function searchPostal(){
+ const q=input.value.trim();statusBox.textContent='';resultsBox.replaceChildren();
+ if(!q){statusBox.textContent='Please enter a PIN Code or Post Office name.';return;}
+ if(mode==='pin'&&!/^\d{6}$/.test(q)){statusBox.textContent='Please enter a valid six-digit PIN Code.';return;}
+ if(mode==='office'&&q.length<3){statusBox.textContent='Enter at least three characters of the Post Office name.';return;}
+ searchButton.disabled=true;searchButton.textContent='SEARCHING...';statusBox.textContent='Searching postal records...';
+ try{
+  const url=mode==='pin'?'https://api.postalpincode.in/pincode/'+encodeURIComponent(q):'https://api.postalpincode.in/postoffice/'+encodeURIComponent(q);
+  const response=await fetch(url);if(!response.ok)throw new Error('Request failed');
+  const data=await response.json(),offices=data&&data[0]&&data[0].Status==='Success'?data[0].PostOffice:null;
+  if(!offices||!offices.length){statusBox.textContent='No postal information found. Check the spelling or try another search.';return;}
+  statusBox.textContent=offices.length+' matching Post Office record(s) found.';
+  offices.forEach(o=>{
+   const card=document.createElement('article');card.className='result';
+   const top=document.createElement('div');top.className='result-top';
+   const title=document.createElement('h3');title.textContent='📮 '+(o.Name||'Post Office');
+   const pin=document.createElement('span');pin.className='pin-badge';pin.textContent='PIN '+(o.Pincode||'—');
+   top.append(title,pin);
+   const grid=document.createElement('div');grid.className='grid';
+   [['District',o.District],['State',o.State],['Division',o.Division],['Region',o.Region],['Circle',o.Circle],['Office Type',o.BranchType],['Delivery Status',o.DeliveryStatus],['Block',o.Block],['Country',o.Country]].forEach(([k,v])=>field(grid,k,v));
+   const actions=document.createElement('div');actions.className='actions';
+   const copy=document.createElement('button');copy.type='button';copy.textContent='Copy PIN Code';
+   copy.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(String(o.Pincode||''));copy.textContent='Copied!';}catch(e){copy.textContent='Copy unavailable';}});
+   actions.appendChild(copy);
+   const address=[o.Name,o.District,o.State,'India'].filter(Boolean).join(', ');
+   const map=document.createElement('a');map.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address);map.target='_blank';map.rel='noopener noreferrer';map.textContent='Open in Google Maps';actions.appendChild(map);
+   card.append(top,grid,actions);resultsBox.appendChild(card);
+  });
+ }catch(e){statusBox.textContent='Could not load postal records. Check your internet connection and try again.';}
+ finally{searchButton.disabled=false;searchButton.textContent='SEARCH NOW →';}
+}
+const states=['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal'];
+const uts=['Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+function populate(id,items){const root=document.getElementById(id);items.forEach(name=>{const el=document.createElement('div');el.className='state';el.textContent=name;root.appendChild(el);});}
+populate('stateList',states);populate('utList',uts);
+</script>
+</body>
+</html>
